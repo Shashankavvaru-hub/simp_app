@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-app-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: simp-app
+  template:
+    metadata:
+      labels:
+        app: simp-app
+    spec:
+      containers:
+      - name: simp-app
+        image: avvarushashank/simp_app:1.0
+        ports:
+        - containerPort: 3000
